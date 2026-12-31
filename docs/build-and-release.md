@@ -97,6 +97,6 @@ Publish 使用 `dotnet nuget push <package> --source <source> --api-key <hidden>
 
 ## 当前交付与发布前检查
 
-- 已完成源码、206 个单元测试、Cake 构建脚本、覆盖率配置、GitHub Actions 和文档；官方本地入口已执行，Debug Build/Test、OpenCover 统计及 HTML 报告通过。远端 Actions/SonarCloud 与 Release 打包的实际记录将在完成后记录到[验证记录](verification.md)。
+- 已完成源码、206 个单元测试、Cake 构建脚本、覆盖率配置、GitHub Actions 和文档；官方本地入口已执行，Debug Build/Test、OpenCover 统计及 HTML 报告通过；模拟 tag 的本地 Release 打包通过，但产物未上传。真实 GitHub Actions 构建、测试、SonarCloud 扫描与报告上传均成功；SonarCloud 确认只统计本库程序集，Coverage 100.0%，评级均为 1.0，质量门为 OK。具体提交、运行链接、产物大小与首轮门禁问题的修复见[验证记录](verification.md)。
 - 未创建正式发布标签，未向公共 NuGet 源上传预览包；未修改旧 `scorpio` 或既有新项目。
 - 发布前：核对 `versions.props` 与依赖固定值 → 本地默认构建/覆盖率 → 预览分支或 PR 确认真实 CI、Sonar 门禁及仅统计自有源码 → 确认发布源与凭据 → 由维护者推送 `dev` 或创建 tag 触发 Package/Publish → 核验包版本、依赖声明和独立消费安装。

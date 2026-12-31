@@ -155,6 +155,7 @@ ExtensibleObjectMapper.MapExtraPropertiesTo<Product, ProductDto>(values, dto.Ext
 3. 默认映射现在优先读取已注册定义；依赖单边属性的映射需显式设置 `CheckPairDefinitionOnMapping = false`，或传入合适的 `MappingPropertyDefinitionChecks`。
 4. `GetProperty<T>` 的类型转换、`SetDefaultsForExtraProperties` 和 `SetExtraPropertiesToRegularProperties` 沿用旧模块的主要契约；运行时仍应测试自己的 DTO 与类型兼容性。
 5. 旧项目若还依赖已拆分的模块，请分别引用对应的新包，而不是保留旧框架整体引用。
+6. 新版本移除了 `ExtensibleObject` 与 `ExtraPropertyDictionary` 上旧的 `[Serializable]` 二进制序列化元数据；业务对象若需要持久化，请使用显式契约、DTO 和适配的序列化器，不要依赖旧式二进制序列化。
 
 ## 构建与质量
 
@@ -162,7 +163,7 @@ ExtensibleObjectMapper.MapExtraPropertiesTo<Product, ProductDto>(values, dto.Ext
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 --openCoverage=false
 ```
 
-本地正式入口实测：**206 个单元测试全部通过**，其中保留旧模块的 195 个测试并新增 11 个边界/行为测试。Debug 构建的 OpenCover 报告为 **348/348 序列点（100%）、80/80 分支（100%）**，只统计 `Scorpio.ObjectExtending` 自身程序集。CI 还会执行 SonarCloud 分析。完整记录见[验证记录](docs/verification.md)，版本与发布流程见[构建与发布](docs/build-and-release.md)。
+本地正式入口实测：**206 个单元测试全部通过**，其中保留旧模块的 195 个测试并新增 11 个边界/行为测试。Debug 构建的 OpenCover 报告为 **348/348 序列点（100%）、80/80 分支（100%）**，只统计 `Scorpio.ObjectExtending` 自身程序集。真实 GitHub Actions 与 SonarCloud 分析成功；SonarCloud 实测 Coverage **100.0%**，Reliability / Security / Maintainability 均为 **1.0**，Bugs 0、Vulnerabilities 0，质量门 **OK**。完整记录见[验证记录](docs/verification.md)，版本与发布流程见[构建与发布](docs/build-and-release.md)。
 
 ## 许可
 
