@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Zidan.Wang</Authors>
+    <Company>Pluto Studio</Company>
+    <Copyright>Copyright © Pluto Studio 2015-2026</Copyright>
+    <Product>Scorpio.ObjectExtending</Product>
+    <Description>Extensible object metadata, typed extra properties and definition-aware extra-property mapping for the Scorpio framework.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://project-scorpio.github.io/Scorpio.ObjectExtending/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/project-scorpio/Scorpio.ObjectExtending</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <StandardTargetFrameworks>netstandard2.0;net10.0</StandardTargetFrameworks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <VersionPrefix>$(ScorpioObjectExtendingVersionPrefix)</VersionPrefix>
+    <VersionSuffix>$(ScorpioObjectExtendingVersionSuffix)</VersionSuffix>
+    <AssemblyVersion>$(ScorpioObjectExtendingAssemblyVersion)</AssemblyVersion>
+    <FileVersion>$(ScorpioObjectExtendingFileVersion)</FileVersion>
+    <AssemblyTitle>Scorpio ObjectExtending</AssemblyTitle>
+    <Description>Extensible object metadata, typed extra properties and definition-aware extra-property mapping for the Scorpio framework.</Description>
+    <PackageTags>Scorpio;ObjectExtending;ExtraProperties;Metadata;Modularity</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UseLocalProjectReferences)' == 'true'">
+    <ProjectReference Include="$(ScorpioCoreProject)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseLocalProjectReferences)' != 'true'">
+    <PackageReference Include="Scorpio" VersionOverride="$(ScorpioNuGetVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Link="README.md" />
+  </ItemGroup>
+
+</Project>

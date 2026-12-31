@@ -1,0 +1,22 @@
+<Project>
+  <!--
+    The package version and its Scorpio dependency pin are independent.
+    A local development version must never flow into the published dependency range.
+  -->
+  <PropertyGroup>
+    <ScorpioObjectExtendingVersionMajor>0</ScorpioObjectExtendingVersionMajor>
+    <ScorpioObjectExtendingVersionMinor>1</ScorpioObjectExtendingVersionMinor>
+    <ScorpioObjectExtendingVersionPatch>0</ScorpioObjectExtendingVersionPatch>
+    <ScorpioObjectExtendingVersionSuffix>preview.1</ScorpioObjectExtendingVersionSuffix>
+    <ScorpioObjectExtendingVersionBuild>0</ScorpioObjectExtendingVersionBuild>
+    <ScorpioObjectExtendingVersionPrefix>$(ScorpioObjectExtendingVersionMajor).$(ScorpioObjectExtendingVersionMinor).$(ScorpioObjectExtendingVersionPatch)</ScorpioObjectExtendingVersionPrefix>
+    <!-- AssemblyVersion stays compatible within a package line; FileVersion carries the build. -->
+    <ScorpioObjectExtendingAssemblyVersion>$(ScorpioObjectExtendingVersionPrefix).0</ScorpioObjectExtendingAssemblyVersion>
+    <ScorpioObjectExtendingFileVersion>$(ScorpioObjectExtendingVersionPrefix).$(ScorpioObjectExtendingVersionBuild)</ScorpioObjectExtendingFileVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ScorpioNuGetVersion>0.1.5</ScorpioNuGetVersion>
+    <ScorpioObjectExtendingNuGetVersion>$(ScorpioObjectExtendingVersionPrefix)</ScorpioObjectExtendingNuGetVersion>
+    <ScorpioObjectExtendingNuGetVersion Condition="'$(ScorpioObjectExtendingVersionSuffix)' != ''">$(ScorpioObjectExtendingVersionPrefix)-$(ScorpioObjectExtendingVersionSuffix)</ScorpioObjectExtendingNuGetVersion>
+  </PropertyGroup>
+</Project>
