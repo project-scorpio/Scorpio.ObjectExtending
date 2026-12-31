@@ -29,12 +29,12 @@ namespace Scorpio.ObjectExtending
             where TSource : IHasExtraProperties
             where TDestination : IHasExtraProperties
         {
-            if (source == null)
+            if (source is null)
             {
                 throw new ArgumentNullException(nameof(source));
             }
 
-            if (destination == null)
+            if (destination is null)
             {
                 throw new ArgumentNullException(nameof(destination));
             }

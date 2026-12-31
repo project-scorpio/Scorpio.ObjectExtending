@@ -1,4 +1,3 @@
-using System;
 using Scorpio.Data;
 using Scorpio.DynamicProxy;
 
@@ -7,7 +6,6 @@ namespace Scorpio.ObjectExtending
     /// <summary>
     /// Base class for objects that receive registered extension properties.
     /// </summary>
-    [Serializable]
     public class ExtensibleObject : IHasExtraProperties
     {
         /// <summary>

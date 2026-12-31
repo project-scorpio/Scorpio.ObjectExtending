@@ -80,7 +80,7 @@ namespace Scorpio.ObjectExtending
 
             var propertyInfo = Properties.GetOrAdd(
                 propertyName,
-                _ => new ObjectExtensionPropertyInfo(this, propertyType, propertyName));
+                name => new ObjectExtensionPropertyInfo(this, propertyType, name));
 
             configureAction?.Invoke(propertyInfo);
             return this;

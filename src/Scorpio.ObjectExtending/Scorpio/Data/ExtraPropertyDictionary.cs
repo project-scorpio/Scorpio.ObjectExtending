@@ -6,7 +6,6 @@ namespace Scorpio.Data
     /// <summary>
     /// Stores dynamic properties associated with an object.
     /// </summary>
-    [Serializable]
     public class ExtraPropertyDictionary : Dictionary<string, object>
     {
         /// <summary>

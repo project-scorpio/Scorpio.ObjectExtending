@@ -80,7 +80,7 @@ namespace Scorpio.ObjectExtending
         {
             var extensionInfo = ObjectsExtensions.GetOrAdd(
                 type,
-                _ => new ObjectExtensionInfo(type));
+                key => new ObjectExtensionInfo(key));
 
             configureAction?.Invoke(extensionInfo);
             return this;
